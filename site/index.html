@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heroes III: The Slop Wars — Скачать лаунчер для Windows и macOS</title>
+  <meta name="description" content="Официальный лаунчер Heroes III: The Slop Wars для Windows и macOS — HD-модпак в духе вторых Героев на движке VCMI 1.7.5 с автообновлением, сохранениями и онлайн-лобби.">
+  <meta name="theme-color" content="#070607">
+  <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116122506', 'ym');
+
+      ym(116122506, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/116122506" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+  <style>
+    :root {
+      --bg: #070607;
+      --bg-panel: rgba(16, 13, 14, 0.88);
+      --bg-card: rgba(24, 20, 22, 0.84);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-warm: rgba(255, 179, 108, 0.38);
+      --text: #fffdfb;
+      --muted: #c8c0be;
+      --subtle: #968c8a;
+      --copper: #ffb36c;
+      --gold-top: #fffdf3;
+      --gold-mid: #f6e6c5;
+      --crimson: #c71117;
+      --crimson-hover: #e31e24;
+      --crimson-press: #9f0a10;
+      --ok: #6ed98f;
+      --radius: 10px;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Hero backdrop */
+    .hero-wrap {
+      position: relative;
+      border-bottom: 1px solid rgba(153, 105, 66, 0.42);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #070607 0%, rgba(7,6,7,0.92) 34%, rgba(7,6,7,0.48) 62%, rgba(7,6,7,0.34) 100%),
+        linear-gradient(180deg, rgba(7,6,7,0.45) 0%, rgba(7,6,7,0.08) 45%, #070607 100%),
+        url("/assets/dragon.webp") right center / cover no-repeat;
+      pointer-events: none;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top bar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0 12px;
+      flex-wrap: wrap;
+    }
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 14px;
+      color: var(--copper);
+      text-transform: uppercase;
+    }
+    .brand-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 12px rgba(227, 30, 36, 0.9);
+    }
+    .top-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(16, 13, 14, 0.72);
+      color: #e4dcd8;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--border-warm);
+      color: var(--copper);
+      background: rgba(36, 26, 24, 0.85);
+    }
+    .icon-btn svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+
+    /* Hero content */
+    .hero {
+      padding: 44px 0 64px;
+      max-width: 680px;
+    }
+    .title-logo {
+      margin-bottom: 18px;
+    }
+    .title-main {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 6.2vw, 62px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: 0.03em;
+      background: linear-gradient(180deg, #fffdf3 0%, #f9f1df 55%, #f0d7a8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.65);
+    }
+    .title-sub {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(17px, 2.5vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--copper);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+    .lead {
+      font-size: 17px;
+      color: #e4dedc;
+      max-width: 580px;
+      margin-bottom: 22px;
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(20, 16, 17, 0.86);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pill strong { color: var(--text); font-weight: 600; }
+    .pill.live { border-color: rgba(110, 217, 143, 0.35); color: var(--ok); }
+    .pill.live::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
+    }
+
+    /* Download cards */
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 980px;
+    }
+    .dl-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 18px 16px;
+      border-radius: var(--radius);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .dl-card.recommended {
+      border-color: rgba(255, 179, 108, 0.62);
+      box-shadow: 0 12px 32px rgba(199, 17, 23, 0.22);
+    }
+    .dl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dl-os {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+    .dl-os svg { width: 20px; height: 20px; fill: var(--copper); flex-shrink: 0; }
+    .rec-badge {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 179, 108, 0.16);
+      border: 1px solid rgba(255, 179, 108, 0.5);
+      color: var(--copper);
+    }
+    .dl-card.recommended .rec-badge { display: inline-block; }
+    .dl-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      min-height: 40px;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #241f21;
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .dl-btn:hover { background: #332a2d; border-color: var(--border-warm); }
+    .dl-card.recommended .dl-btn,
+    .dl-btn.primary {
+      background: var(--crimson);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .dl-card.recommended .dl-btn:hover,
+    .dl-btn.primary:hover { background: var(--crimson-hover); }
+    .dl-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    .dl-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    /* Sections */
+    main { padding: 48px 0 64px; }
+    .section { margin-bottom: 44px; }
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--crimson);
+    }
+
+    /* macOS guide card */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .panel h3 {
+      font-size: 16.5px;
+      color: var(--copper);
+      margin-bottom: 10px;
+    }
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 12px;
+      font-size: 14.5px;
+      color: #e4dedc;
+    }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 36px;
+      line-height: 1.6;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: rgba(199, 17, 23, 0.25);
+      border: 1px solid rgba(199, 17, 23, 0.65);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .panel code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: #f6e6c5;
+      white-space: nowrap;
+    }
+    .code-box {
+      margin-top: 12px;
+      background: #0b090a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .code-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: #f6e6c5;
+      background: none;
+      border: none;
+      padding: 0;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-warm);
+      background: rgba(255, 179, 108, 0.12);
+      color: var(--copper);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 179, 108, 0.22); }
+    .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .feat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .feat h3 {
+      font-size: 15.5px;
+      color: var(--copper);
+      margin-bottom: 6px;
+    }
+    .feat p {
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #09080a;
+      padding: 24px 0;
+      font-size: 13.5px;
+      color: var(--subtle);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: inline-flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--copper); }
+
+    @media (max-width: 960px) {
+      .downloads { grid-template-columns: 1fr; max-width: 520px; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 28px 0 44px; }
+      .features { grid-template-columns: 1fr; }
+      .code-box { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-wrap">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container">
+      <header>
+        <div class="brand-mini">
+          <span class="brand-dot"></span>
+          <span>slop-wars.ru · VCMI 1.7.5</span>
+        </div>
+        <nav class="top-links" aria-label="Сообщества">
+          <a class="icon-btn" href="https://vk.ru/the_slop_wars" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
+            VK
+          </a>
+          <a class="icon-btn" href="https://t.me/the_slop_wars" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+            Telegram
+          </a>
+          <a class="icon-btn" href="https://boosty.to/slop_wars" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M4.18 14.95L8.27 1h4.98l-1.24 4.24-.06.21-3.17 10.82h2.46c-1.05 2.57-1.86 4.56-2.43 5.98-4.4-.05-5.73-3.15-4.63-7.3zM8.85 22.25l5.95-8.46h-2.51l2.2-5.41c3.82.39 5.56 3.24 4.53 6.82-1.15 3.98-5.13 7.05-10.17 7.05z"/></svg>
+            Boosty
+          </a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="title-logo">
+          <div class="title-main">HEROES III</div>
+          <div class="title-sub">THE SLOP WARS</div>
+        </div>
+        <p class="lead">
+          HD-модпак с атмосферой вторых «Героев» на базе VCMI 1.7.5. Единый лаунчер для Windows и macOS сам скачает движок, моды и карты, проверит целостность и сохранит ваш профиль изолированно.
+        </p>
+        <div class="meta-pills">
+          <span class="pill live">Лаунчер <strong id="launcher-ver">v1.5.3</strong></span>
+          <span class="pill">Релиз <strong id="release-id">2026.12.28-r5</strong></span>
+          <span class="pill">Движок <strong id="engine-ver">VCMI 1.7.5</strong></span>
+          <span class="pill">Модов: <strong id="mods-count">13</strong></span>
+        </div>
+      </section>
+
+      <section class="downloads" style="padding-bottom: 54px;" aria-label="Загрузка лаунчера">
+        <!-- Windows x64 -->
+        <article class="dl-card" id="card-win">
+          <div>
+            <div class="dl-head">
+              <div class="dl-os">
+                <svg viewBox="0 0 24 24"><path d="M2 3.5L10.8 2.3V11H2V3.5ZM12 2.1L22 0.7V11H12V2.1ZM2 12.2H10.8V21.7L2 20.5V12.2ZM12 12.2H22V23.3L12 21.9V12.2Z"/></svg>
+                <span>Windows</span>
+              </div>
+              <span class="rec-badge">Ваша ОС</span>
+            </div>
+            <p class="dl-desc" style="margin-top: 10px;">
+              Windows 10 / 11 (64-bit). Полный комплект: HD-модпак, пропатченный VCMI 1.7.5 (туман войны, планировщик маршрутов, быстрый запуск сохранений).
+            </p>
+          </div>
+          <div>
+            <a class="dl-btn" id="btn-win" href="/download/H3SW-Launcher.exe" download>
+              <svg viewBox="0 0 24 24"><path d="M12 3v11.17l3.59-3.58L17 12l-5 5-5-5 1.41-1.41L11 14.17V3h1zM5 19h14v2H5v-2z"/></svg>
+              Скачать для Windows
+            </a>
+            <div class="dl-meta" style="margin-top: 8px;">
+              <span>H3SW-Launcher.exe</span>
+              <span id="size-win">~49 МБ</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- macOS Apple Silicon -->
+        <article class="dl-card" id="card-mac-arm">
+          <div>
+            <div class="dl-head">
+              <div class="dl-os">
+                <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.96 6.33c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.47-.63.72-1.18 1.89-1.03 3.01 1.1.08 2.21-.55 2.89-1.36z"/></svg>
+                <span>macOS · M1–M4</span>
+              </div>
+              <span class="rec-badge">Apple Silicon</span>
+            </div>
+            <p class="dl-desc" style="margin-top: 10px;">
+              macOS 12+ на процессорах Apple Silicon (M1 / M2 / M3 / M4). Устанавливает официальный VCMI 1.7.5 и весь модпак в изолированный профиль.
+            </p>
+          </div>
+          <div>
+            <a class="dl-btn" id="btn-mac-arm" href="/download/H3SW-Launcher-osx-arm64.zip" download>
+              <svg viewBox="0 0 24 24"><path d="M12 3v11.17l3.59-3.58L17 12l-5 5-5-5 1.41-1.41L11 14.17V3h1zM5 19h14v2H5v-2z"/></svg>
+              Скачать для Mac (M1–M4)
+            </a>
+            <div class="dl-meta" style="margin-top: 8px;">
+              <span>H3SW-Launcher-osx-arm64.zip</span>
+              <span id="size-mac-arm">~45 МБ</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- macOS Intel -->
+        <article class="dl-card" id="card-mac-x64">
+          <div>
+            <div class="dl-head">
+              <div class="dl-os">
+                <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.96 6.33c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.47-.63.72-1.18 1.89-1.03 3.01 1.1.08 2.21-.55 2.89-1.36z"/></svg>
+                <span>macOS · Intel</span>
+              </div>
+              <span class="rec-badge">Intel x64</span>
+            </div>
+            <p class="dl-desc" style="margin-top: 10px;">
+              macOS 12+ на процессорах Intel (x86_64). Тот же единый лаунчер с автоматической установкой VCMI 1.7.5 и всех модов.
+            </p>
+          </div>
+          <div>
+            <a class="dl-btn" id="btn-mac-x64" href="/download/H3SW-Launcher-osx-x64.zip" download>
+              <svg viewBox="0 0 24 24"><path d="M12 3v11.17l3.59-3.58L17 12l-5 5-5-5 1.41-1.41L11 14.17V3h1zM5 19h14v2H5v-2z"/></svg>
+              Скачать для Mac (Intel)
+            </a>
+            <div class="dl-meta" style="margin-top: 8px;">
+              <span>H3SW-Launcher-osx-x64.zip</span>
+              <span id="size-mac-x64">~47 МБ</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <section class="section">
+        <h2 class="section-title">Как установить и запустить</h2>
+        <div class="guide-grid">
+          <div class="panel">
+            <h3>Первый запуск на Windows и macOS</h3>
+            <ol class="steps">
+              <li>Скачайте лаунчер для вашей системы. На <strong>Windows</strong> запустите <code>H3SW-Launcher.exe</code> в любой удобной папке (например, <code>C:\Games\H3SW\</code>). На <strong>macOS</strong> распакуйте архив и перенесите <code>H3SW-Launcher.app</code> в <code>Программы</code> (<code>~/Applications</code>).</li>
+              <li>Укажите папку с оригинальными <strong>Heroes of Might and Magic III Complete</strong> (нужны только базовые <code>Data</code>, <code>Mp3</code> и <code>Maps</code>; HotA/HD Mod не мешают).</li>
+              <li>Нажмите <strong>«Установить»</strong> — лаунчер сам скачает VCMI 1.7.5, все моды и карты и проверит контрольные суммы SHA-256.</li>
+            </ol>
+            <p class="note">
+              Все файлы хранятся изолированно (на macOS — в <code>~/Library/Application Support/H3SW</code>) и не затрагивают другие установки VCMI или оригинальных Героев III.
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3>Памятка для macOS (Gatekeeper)</h3>
+            <p style="font-size: 14px; color: var(--muted);">
+              Приложение не подписано платным сертификатом Apple Developer ID, поэтому при первом запуске macOS может показать предупреждение безопасности. Внутри архива есть скрипт <code>First-Run-macOS.command</code> — либо выполните в Терминале в папке с <code>H3SW-Launcher.app</code>:
+            </p>
+            <div class="code-box">
+              <code id="mac-cmd">xattr -dr com.apple.quarantine H3SW-Launcher.app &amp;&amp; codesign --force --deep --sign - H3SW-Launcher.app</code>
+              <button class="copy-btn" type="button" id="copy-mac-cmd">Скопировать</button>
+            </div>
+            <p class="note">
+              После этого достаточно один раз открыть <code>H3SW-Launcher.app</code>. При следующих автообновлениях лаунчер переподпишет себя сам.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Что умеет лаунчер</h2>
+        <div class="features">
+          <div class="feat">
+            <h3>Умные обновления</h3>
+            <p>Докачка с паузой, проверка каждого файла по SHA-256, выборочный ремонт повреждённых модов и откат на предыдущую версию.</p>
+          </div>
+          <div class="feat">
+            <h3>Менеджер сохранений</h3>
+            <p>Проверка совместимости модов и движка, автобэкапы перед обновлением и быстрое продолжение партии.</p>
+          </div>
+          <div class="feat">
+            <h3>Компоненты и карты</h3>
+            <p>Включение и отключение слоёв модпака со сравнением «до / после», каталог карт и готовые пресеты графики.</p>
+          </div>
+          <div class="feat">
+            <h3>Онлайн-лобби</h3>
+            <p>Вход в аккаунт, список друзей, статусы и автоматическая синхронизация параметров подключения для VCMI.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Heroes III: The Slop Wars · Фанатский модпак на базе VCMI (GPLv2+). Требуются оригинальные файлы Heroes III Complete.</div>
+      <div class="footer-links">
+        <a href="https://vk.ru/the_slop_wars" target="_blank" rel="noopener">ВКонтакте</a>
+        <a href="https://t.me/the_slop_wars" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://boosty.to/slop_wars" target="_blank" rel="noopener">Boosty</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Highlight matching OS card
+      const ua = navigator.userAgent || "";
+      const isMac = /Macintosh|Mac OS X/i.test(ua);
+      if (isMac) {
+        document.getElementById("card-mac-arm").classList.add("recommended");
+        document.getElementById("card-mac-x64").querySelector(".rec-badge").style.display = "inline-block";
+      } else {
+        document.getElementById("card-win").classList.add("recommended");
+      }
+
+      // Copy macOS Terminal command
+      const copyBtn = document.getElementById("copy-mac-cmd");
+      const macCmd = document.getElementById("mac-cmd");
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(macCmd.textContent.trim());
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = "Скопировано!";
+          setTimeout(() => { copyBtn.textContent = prev; }, 1800);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(macCmd);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      });
+
+      // Live manifest metadata
+      const fmtMb = (b) => b ? (b / (1024 * 1024)).toFixed(1).replace(".", ",") + " МБ" : null;
+      fetch("/h3sw/manifest.json", { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((m) => {
+          if (!m) return;
+          if (m.launcher && m.launcher.version) {
+            document.getElementById("launcher-ver").textContent = "v" + m.launcher.version;
+          }
+          if (m.releaseId) {
+            document.getElementById("release-id").textContent = m.releaseId;
+          }
+          if (m.engine && m.engine.vcmiVersion) {
+            const rev = m.engine.patch && m.engine.patch.revision ? m.engine.patch.revision : m.engine.vcmiVersion;
+            document.getElementById("engine-ver").textContent = "VCMI " + rev;
+          }
+          if (Array.isArray(m.mods)) {
+            document.getElementById("mods-count").textContent = String(m.mods.length);
+          }
+          const p = m.platforms || {};
+          if (p["win-x64"] && p["win-x64"].launcher && p["win-x64"].launcher.bytes) {
+            const s = fmtMb(p["win-x64"].launcher.bytes);
+            if (s) document.getElementById("size-win").textContent = s;
+          }
+          if (p["osx-arm64"] && p["osx-arm64"].launcher && p["osx-arm64"].launcher.bytes) {
+            const s = fmtMb(p["osx-arm64"].launcher.bytes);
+            if (s) document.getElementById("size-mac-arm").textContent = s;
+          }
+          if (p["osx-x64"] && p["osx-x64"].launcher && p["osx-x64"].launcher.bytes) {
+            const s = fmtMb(p["osx-x64"].launcher.bytes);
+            if (s) document.getElementById("size-mac-x64").textContent = s;
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

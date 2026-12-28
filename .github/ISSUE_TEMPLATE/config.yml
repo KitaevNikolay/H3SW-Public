@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Скачать лаунчер (slop-wars.ru)
+    url: https://slop-wars.ru/
+    about: Официальная страница загрузки для Windows и macOS
+  - name: Telegram-канал проекта
+    url: https://t.me/the_slop_wars
+    about: Новости разработки, девлоги и обсуждения
+  - name: Группа ВКонтакте
+    url: https://vk.ru/the_slop_wars
+    about: Посты, скриншоты и общение сообщества

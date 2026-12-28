@@ -1,0 +1,17 @@
+#!/bin/sh
+# Block direct commits to protected main branch (allows merge commits).
+branch="$(git symbolic-ref --short -q HEAD 2>/dev/null || true)"
+if [ "$branch" = "main" ]; then
+    git_dir="$(git rev-parse --git-dir)"
+    if [ -f "$git_dir/MERGE_HEAD" ]; then
+        exit 0
+    fi
+    if [ "${H3SW_ALLOW_MAIN:-0}" = "1" ]; then
+        exit 0
+    fi
+    echo "ERROR: Direct commits to 'main' are blocked by .githooks/pre-commit." >&2
+    echo "Create a feature/fix branch first: git checkout -b feat/<name>" >&2
+    echo "Then open a Pull Request and merge into 'main'." >&2
+    exit 1
+fi
+exit 0

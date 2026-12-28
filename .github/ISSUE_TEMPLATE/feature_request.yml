@@ -1,0 +1,33 @@
+name: Предложить идею (Feature Request)
+description: Идея по моду, балансу, графике или лаунчеру
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область предложения
+      options:
+        - Геймплей и баланс
+        - Графика, интерфейс, звук
+        - Лаунчер и обновления
+        - Онлайн-лобби
+        - Карты и сценарии
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу или неудобство это решает?
+      description: Расскажите, с чем вы столкнулись в игре или лаунчере.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Ваше предложение
+      description: Как, по-вашему, это должно работать?
+    validations:
+      required: true

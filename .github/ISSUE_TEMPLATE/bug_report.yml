@@ -1,0 +1,76 @@
+name: Сообщить об ошибке (Bug Report)
+description: Опишите баг в игре, лаунчере или онлайн-лобби
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за помощь в тестировании **Heroes III: The Slop Wars**!
+        Заполните поля ниже — чем точнее шаги воспроизведения, тем быстрее мы сможем исправить проблему.
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Платформа
+      options:
+        - Windows (x64)
+        - macOS (Apple Silicon / ARM64)
+        - macOS (Intel / x64)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Где возникла проблема?
+      options:
+        - Игра / модпак (VCMI)
+        - Лаунчер (H3SW Launcher)
+        - Онлайн-лобби / мультиплеер
+        - Сайт / загрузка
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Версия лаунчера и/или сборки
+      placeholder: "Например: Launcher 1.5.4, релиз от 28.12.2026"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Что произошло?
+      description: Кратко опишите ошибку.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Открыл ...
+        2. Нажал ...
+        3. Увидел ошибку ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение
+      description: Что должно было произойти вместо ошибки?
+    validations:
+      required: false
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Скриншоты, логи или сохранения
+      description: Перетащите сюда скриншоты, архив диагностики из лаунчера или файл сохранения (.vgm1), если это поможет воспроизвести баг.
+    validations:
+      required: false
