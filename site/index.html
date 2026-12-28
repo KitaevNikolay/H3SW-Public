@@ -477,8 +477,8 @@
           HD-модпак с атмосферой вторых «Героев» на базе VCMI 1.7.5. Единый лаунчер для Windows и macOS сам скачает движок, моды и карты, проверит целостность и сохранит ваш профиль изолированно.
         </p>
         <div class="meta-pills">
-          <span class="pill live">Лаунчер <strong id="launcher-ver">v1.5.3</strong></span>
-          <span class="pill">Релиз <strong id="release-id">2026.12.28-r5</strong></span>
+          <span class="pill live">Игра <strong id="game-ver">v0.3.0</strong></span>
+          <span class="pill">Лаунчер <strong id="launcher-ver">v1.5.6</strong></span>
           <span class="pill">Движок <strong id="engine-ver">VCMI 1.7.5</strong></span>
           <span class="pill">Модов: <strong id="mods-count">13</strong></span>
         </div>
@@ -670,11 +670,14 @@
         .then((r) => (r.ok ? r.json() : null))
         .then((m) => {
           if (!m) return;
+          if (m.gameVersion) {
+            const gv = String(m.gameVersion).trim().replace(/^v/i, "");
+            document.getElementById("game-ver").textContent = "v" + gv;
+          } else if (m.releaseId) {
+            document.getElementById("game-ver").textContent = m.releaseId;
+          }
           if (m.launcher && m.launcher.version) {
             document.getElementById("launcher-ver").textContent = "v" + m.launcher.version;
-          }
-          if (m.releaseId) {
-            document.getElementById("release-id").textContent = m.releaseId;
           }
           if (m.engine && m.engine.vcmiVersion) {
             const rev = m.engine.patch && m.engine.patch.revision ? m.engine.patch.revision : m.engine.vcmiVersion;
