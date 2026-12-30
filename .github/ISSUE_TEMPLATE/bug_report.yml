@@ -36,7 +36,7 @@ body:
     id: version
     attributes:
       label: Launcher / Release version (Версия лаунчера и сборки)
-      placeholder: "e.g. Launcher 1.5.4 / 2026-12-28"
+      placeholder: "e.g. Game v0.6.0 / Launcher 1.5.6"
     validations:
       required: true
 
