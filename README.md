@@ -17,10 +17,10 @@
 
 <p align="center">
   <a href="media/h3sw-adventure.webp"><img src="media/h3sw-adventure.webp" alt="Adventure Map" width="49%" /></a>
-  <a href="media/h3sw-battle.webp"><img src="media/h3sw-battle.webp" alt="Siege Battle" width="49%" /></a>
+  <a href="media/h3sw-battle.webp"><img src="media/h3sw-battle.webp" alt="Battle" width="49%" /></a>
   <br />
   <a href="media/h3sw-town-knight.webp"><img src="media/h3sw-town-knight.webp" alt="Knight Town Screen" width="49%" /></a>
-  <a href="media/h3sw-town-warlock.webp"><img src="media/h3sw-town-warlock.webp" alt="Warlock Citadel" width="49%" /></a>
+  <a href="media/h3sw-town-inferno.webp"><img src="media/h3sw-town-inferno.webp" alt="Inferno Town Screen" width="49%" /></a>
 </p>
 
 ## Localization
