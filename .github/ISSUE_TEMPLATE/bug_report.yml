@@ -1,18 +1,18 @@
-name: Сообщить об ошибке (Bug Report)
-description: Опишите баг в игре, лаунчере или онлайн-лобби
+name: Bug Report / Сообщить об ошибке
+description: Report a bug in the game, launcher, or online lobby / Опишите баг в игре, лаунчере или онлайн-лобби
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Спасибо за помощь в тестировании **Heroes III: The Slop Wars**!
-        Заполните поля ниже — чем точнее шаги воспроизведения, тем быстрее мы сможем исправить проблему.
+        Thanks for helping improve **Heroes III: The Slop Wars**! You can write in **English or Russian**.
+        Спасибо за помощь в тестировании! Можно писать на **русском или английском**.
 
   - type: dropdown
     id: platform
     attributes:
-      label: Платформа
+      label: Platform / Платформа
       options:
         - Windows (x64)
         - macOS (Apple Silicon / ARM64)
@@ -23,54 +23,53 @@ body:
   - type: dropdown
     id: component
     attributes:
-      label: Где возникла проблема?
+      label: Component / Где возникла проблема?
       options:
-        - Игра / модпак (VCMI)
-        - Лаунчер (H3SW Launcher)
-        - Онлайн-лобби / мультиплеер
-        - Сайт / загрузка
+        - Game / Modpack (VCMI)
+        - Launcher (H3SW Launcher)
+        - Online Lobby / Multiplayer
+        - Website / Download
     validations:
       required: true
 
   - type: input
     id: version
     attributes:
-      label: Версия лаунчера и/или сборки
-      placeholder: "Например: Launcher 1.5.4, релиз от 28.12.2026"
+      label: Launcher / Release version (Версия лаунчера и сборки)
+      placeholder: "e.g. Launcher 1.5.4 / 2026-12-28"
     validations:
       required: true
 
   - type: textarea
     id: description
     attributes:
-      label: Что произошло?
-      description: Кратко опишите ошибку.
+      label: What happened? / Что произошло?
+      description: Briefly describe the bug. / Кратко опишите ошибку.
     validations:
       required: true
 
   - type: textarea
     id: steps
     attributes:
-      label: Шаги воспроизведения
+      label: Steps to reproduce / Шаги воспроизведения
       placeholder: |
-        1. Открыл ...
-        2. Нажал ...
-        3. Увидел ошибку ...
+        1. Open ...
+        2. Click ...
+        3. Observe error ...
     validations:
       required: true
 
   - type: textarea
     id: expected
     attributes:
-      label: Ожидаемое поведение
-      description: Что должно было произойти вместо ошибки?
+      label: Expected behavior / Ожидаемое поведение
     validations:
       required: false
 
   - type: textarea
     id: attachments
     attributes:
-      label: Скриншоты, логи или сохранения
-      description: Перетащите сюда скриншоты, архив диагностики из лаунчера или файл сохранения (.vgm1), если это поможет воспроизвести баг.
+      label: Screenshots, logs, or saves / Скриншоты, логи или сохранения
+      description: Attach screenshots, a diagnostic bundle from the launcher, or a save file (.vsgm1) if helpful.
     validations:
       required: false
